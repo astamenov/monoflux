@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonoFlux - Replace Your Resume with Verifiable Proof of Skills</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quote {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quote blockquote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .quote cite {
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 4rem 0;
+            }
+
+            .features, .faq {
+                padding: 4rem 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card, .faq-item {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">MonoFlux</div>
+                <div class="nav-buttons">
+                    <a href="#features" class="btn btn-secondary">Features</a>
+                    <a href="#faq" class="btn btn-secondary">FAQ</a>
+                    <a href="#signup" class="btn btn-primary">Get Started Free</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Replace Your Resume with Verifiable Proof of Skills</h1>
+            <p>Move beyond static documents and unverified claims. MonoFlux creates a dynamic, living profile where every skill is backed by concrete, verifiable evidence.</p>
+            <a href="#signup" class="btn btn-primary" style="background: white; color: #667eea; margin-top: 1rem;">Start Building Your Profile</a>
+            
+            <div class="quote">
+                <blockquote>"The resume is a 100-year-old technology in a 21st-century world. It's a list of claims, not a demonstration of ability. We built MonoFlux to solve this 'trust gap.'"</blockquote>
+                <cite>— Jane Doe, CEO and Founder of MonoFlux</cite>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">How MonoFlux Works</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto;">Build a rich, trusted profile by aggregating and verifying skills from multiple sources</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Project-Based Proof</h3>
+                    <p>Connect platforms like GitHub, Behance, or personal blogs. MonoFlux analyzes code repositories for quality, showcases design case studies, and links to technical articles, turning project work into validated skill points.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Assessment-Based Proof</h3>
+                    <p>Integrate with official certification bodies like AWS and Google Cloud, plus interactive challenges in coding, data analysis, and more. All achievements are displayed as verifiable, tamper-proof credentials.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Experience-Based Proof</h3>
+                    <p>Instead of simple endorsements, enable managers and clients to provide context-rich testimonials tied to specific project outcomes, creating a verified record of on-the-job performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 4rem 0; background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+        <div class="container">
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                <blockquote style="font-size: 1.2rem; font-style: italic; margin-bottom: 1rem;">"With MonoFlux, I'm no longer just a list of bullet points. Recruiters can see my actual code contributions, my problem-solving process in a coding challenge, and a client testimonial from a major project. It's a game-changer."</blockquote>
+                <cite style="font-weight: 600; opacity: 0.8;">— John Smith, Software Developer and Early Adopter</cite>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How is MonoFlux different from LinkedIn?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    LinkedIn is primarily a professional social network based on self-reported claims and simple endorsements. MonoFlux is a verification engine. Every skill on a MonoFlux profile is linked to a piece of evidence—a project, a certificate, an assessment, or a context-rich testimonial—that a third party can inspect. We focus on verifiable proof, not just connections.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What kinds of skills can I prove on MonoFlux?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Our system is designed to be highly granular. Instead of just listing "Marketing," you can prove "A/B Testing in Google Optimize" by linking to a case study with verified results. While we are launching with a strong focus on technical skills (software development, data science, design), our experience-based validation tools help capture and prove soft skills like "Team Leadership" or "Client Communication" through specific, verified examples.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Who controls my data?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    You do. This is a core principle. Your MonoFlux profile is yours. You have granular control over who can see your profile and which pieces of evidence are visible. We use technologies like Verifiable Credentials to ensure that you hold the keys to your own validated achievements.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do you prevent cheating on skill assessments?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    We take assessment integrity very seriously. Our system employs a multi-layered approach, including plagiarism detection on submitted code, identity verification checks, and options for proctoring on high-stakes assessments. For peer-validated challenges, a consensus model ensures that multiple experts review a submission, reducing individual bias.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What does MonoFlux cost?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    It is free for individuals to create a profile, connect their accounts, and showcase their verified skills. We will offer premium features for individuals in the future. For employers and recruiters, we offer subscription-based plans to access the talent marketplace, use advanced search filters, and manage candidate pipelines.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MonoFlux</h4>
+                    <p>Replacing resumes with verifiable proof of skills. Build trust, showcase talent, and revolutionize how the world discovers and validates professional capabilities.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>For Individuals</h4>
+                    <p>Create your free profile, connect your projects, and showcase your verified skills to stand out in the competitive job market.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>For Employers</h4>
+                    <p>Discover talent based on proven skills, reduce hiring time, and eliminate bias with our powerful verification platform.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MonoFlux. All rights reserved. | Launched July 29, 2025 | Düsseldorf, Germany</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('span');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.textContent = '+';
+                } else {
+                    // Close all other answers
+                    document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+                    document.querySelectorAll('.faq-question span').forEach(i => i.textContent = '+');
+                    
+                    answer.style.display = 'block';
+                    icon.textContent = '−';
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
